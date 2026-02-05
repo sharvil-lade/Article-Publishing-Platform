@@ -24,7 +24,7 @@ const ArticleDetail = () => {
 
             <h1 className="text-4xl font-bold mb-2">{article.title}</h1>
             <p className="text-gray-500 text-sm mb-8">
-                {format(new Date(article.created_at), 'MMMM d, yyyy')} | Tags: {article.tags || 'General'}
+                By {article.author?.username || 'Unknown'} | {format(new Date(article.created_at), 'MMMM d, yyyy')} | Tags: {article.tags || 'General'}
             </p>
 
             <div className="prose max-w-none text-gray-800 leading-relaxed whitespace-pre-wrap">

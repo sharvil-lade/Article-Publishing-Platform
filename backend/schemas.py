@@ -19,6 +19,13 @@ class ArticleUpdate(ArticleBase):
     """Schema for updating an article."""
     pass
     
+class UserAuthor(BaseModel):
+    """Minimal user info for article author display."""
+    username: str
+    
+    class Config:
+        orm_mode = True
+
 class ArticleOut(ArticleBase):
     """
     Schema for reading an article.
@@ -26,6 +33,7 @@ class ArticleOut(ArticleBase):
     """
     id: int
     author_id: int
+    author: Optional[UserAuthor] = None
     created_at: datetime
     updated_at: Optional[datetime] = None
 

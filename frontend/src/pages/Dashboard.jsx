@@ -11,9 +11,9 @@ const Dashboard = () => {
 
     const fetchArticles = async () => {
         try {
-            const res = await api.get('/articles?limit=100');
             if (user) {
-                setArticles(res.data.filter(a => a.author_id === user.id));
+                const res = await api.get('/articles/my-articles');
+                setArticles(res.data);
             }
         } catch (error) {
             console.error("Failed to fetch articles", error);
@@ -47,6 +47,7 @@ const Dashboard = () => {
             tags: article.tags,
             status: article.status
         });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
     const onDelete = async (id) => {

@@ -32,6 +32,16 @@ def get_articles(
     articles = query.offset(skip).limit(limit).all()
     return articles
 
+@router.get("/my-articles", response_model=List[schemas.ArticleOut])
+def get_my_articles(
+    db: Session = Depends(database.get_db),
+    current_user: models.User = Depends(auth.get_current_user)
+):
+    """
+    Get all articles (draft and published) for the current user.
+    """
+    return current_user.articles
+
 @router.get("/{id}", response_model=schemas.ArticleOut)
 def get_article(id: int, db: Session = Depends(database.get_db)):
     """

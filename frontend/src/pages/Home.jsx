@@ -52,7 +52,7 @@ const Home = () => {
                             <h2 className="text-xl font-bold text-blue-600 hover:underline">{article.title}</h2>
                         </Link>
                         <p className="text-sm text-gray-500 mb-2">
-                            By Author {article.author_id} | {format(new Date(article.created_at), 'yyyy-MM-dd')}
+                            By {article.author?.username || 'Unknown'} | {format(new Date(article.created_at), 'yyyy-MM-dd')}
                         </p>
                         <p className="text-gray-700">{article.content.substring(0, 150)}...</p>
                     </div>
